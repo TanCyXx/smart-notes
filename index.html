@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Notes Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff9800">
+</head>
+
+<body>
+
+<div class="app">
+    <header>🧠 Smart Notes Pro</header>
+
+    <nav>
+        <button onclick="openTab('notes')">📝 Notes</button>
+        <button onclick="openTab('todo')">✅ To Do</button>
+        <button onclick="openTab('tables')">📊 Tables</button>
+    </nav>
+
+    <!-- NOTES -->
+    <section id="notes" class="tab active">
+        <div class="notes-layout">
+            <aside id="notesList"></aside>
+
+            <div class="note-editor">
+                <input id="noteTitle" placeholder="عنوان الملاحظة">
+                <textarea id="noteContent" placeholder="اكتب ملاحظتك..."></textarea>
+                <div class="note-actions">
+                    <button onclick="saveNote()">💾 حفظ</button>
+                    <button onclick="newNote()">➕ جديدة</button>
+                    <button onclick="deleteNote()">🗑 حذف</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TODO -->
+   <section id="todo" class="tab">
+        <div class="todo-simple">
+
+            <div class="todo-input">
+            <input id="todoText" placeholder="أضف مهمة جديدة">
+            <button onclick="addTodo()">+</button>
+            </div>
+
+            <ul id="todoList"></ul>
+
+        </div>
+    </section>
+
+
+
+    <!-- TABLES -->
+    <section id="tables" class="tab">
+        <div class="table-creator">
+            <input id="tableName" placeholder="اسم الجدول">
+            <input id="tableCols" type="number" placeholder="عدد الأعمدة">
+            <button onclick="createTable()">إنشاء جدول</button>
+        </div>
+
+        <div id="tablesArea"></div>
+    </section>
+
+
+</div>
+
+<script src="script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("service-worker.js");
+        }
+    </script>
+    
+</body>
+</html>
